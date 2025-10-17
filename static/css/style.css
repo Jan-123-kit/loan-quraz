@@ -1,0 +1,47 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 50px;
+}
+input {
+  margin: 5px;
+  padding: 8px;
+  width: 200px;
+}
+button {
+  padding: 8px 15px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background: #45a049;
+}
+
+
+/* Inside your style.css file */
+
+/* Container for positioning (Optional, adjust based on desired look) */
+.paid-stamp-container {
+    /* Set to relative to ensure the absolute positioning below works within the header area */
+    position: relative; 
+    text-align: center; 
+    margin: 10px 0;
+}
+
+/* Style for the actual image */
+.paid-stamp-image {
+    width: 200px; /* Adjust the size of the stamp */
+    height: auto;
+    opacity: 0.8; /* Make it look slightly less solid like a real stamp */
+    
+    /* Rotate the image for a more authentic, "stamped" look */
+    transform: rotate(-10deg); 
+
+    /* If you want the stamp to float over other elements in the header, use this: */
+    /* position: absolute; */ 
+    /* top: 50%; */
+    /* right: 50px; */
+    /* transform: translateY(-50%) rotate(-10deg); */
+}

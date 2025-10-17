@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ name }}!</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Loan/Debit</h5>
+                <h4>Rs {{ '%.2f'|format(total_debit) }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Payment/Credit</h5>
+                <h4>Rs {{ '%.2f'|format(total_credit) }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Net Balance (Outstanding)</h5>
+                <h4>Rs {{ '%.2f'|format(total_balance) }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <h4>Your Customers</h4>
+    <a class="btn btn-success" href="{{ url_for('add_customer') }}">Add New Customer</a>
+</div>
+
+{% if customers %}
+    <div class="list-group mb-4">
+        {% for c in customers %}
+                         <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{{ url_for('customer_detail', customer_id=c.id) }}" class="text-decoration-none text-dark">
+                        <strong>{{ c.name }}</strong><br>
+                        <small>{{ c.phone or 'N/A' }} • {{ c.address or 'N/A' }}</small>
+                    </a>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    
+                    {% if c.is_paid %}
+                        <span class="badge bg-success rounded-pill me-3" style="font-size: 0.9em;">PAID</span>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('mark_customer_paid', customer_id=c.id) }}" class="me-3">
+                            <button type="submit" class="btn btn-sm btn-success">Mark Paid</button>
+                        </form>
+                    {% endif %}
+
+                    <a href="{{ url_for('customer_detail', customer_id=c.id) }}" class="btn btn-sm btn-primary">
+                        View Records
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">You don't have any customers yet. Click <strong>Add New Customer</strong> to start.</div>
+{% endif %}
+
+
+{% endblock %}
